@@ -1,0 +1,234 @@
+{
+  "terms": [
+    {
+      "slug": "enterprise-value",
+      "name": "Enterprise Value (EV)",
+      "short_definition": "The total value of a company's operating business to all of its capital providers, both shareholders and lenders.",
+      "desk_usage": "\"What's the EV on this?\" or \"It's trading at 8x EV/EBITDA.\" People use EV instead of market cap when comparing companies with different amounts of debt.",
+      "media_usage": "\"The deal values the company at an enterprise value of roughly $12 billion.\"",
+      "worked_example": "A company has a market cap of $10B, total debt of $3B, and cash of $1B. EV = 10 + 3 - 1 = $12B.",
+      "formula_latex": "EV = \\text{Market Cap} + \\text{Debt} + \\text{Preferred} + \\text{NCI} - \\text{Cash}",
+      "difficulty": 1,
+      "categories": ["valuation"]
+    },
+    {
+  "slug": "market-cap",
+  "name": "Market Capitalization (Market Cap)",
+  "short_definition": "The total value of all of a company's shares, calculated as share price multiplied by shares outstanding.",
+  "desk_usage": "\"What's the market cap on that?\" Used to group companies by size: large cap, mid cap, small cap.",
+  "media_usage": "\"The company's market cap topped $3 trillion.\"",
+  "worked_example": "A company has 500 million shares outstanding at $40 each. Market cap = 500M x $40 = $20B.",
+  "formula_latex": "\\text{Market Cap} = \\text{Share Price} \\times \\text{Shares Outstanding}",
+  "difficulty": 1,
+  "categories": ["valuation"]
+},
+    {
+      "slug": "ebitda",
+      "name": "EBITDA",
+      "short_definition": "Earnings before interest, taxes, depreciation, and amortization. A measure of operating profit before financing, tax, and non-cash charges.",
+      "desk_usage": "\"What's the EBITDA margin?\" or \"Adjusted EBITDA is 150.\" Used to compare operating performance across companies with different capital structures.",
+      "media_usage": "\"The company beat expectations, reporting EBITDA of $1.5 billion.\"",
+      "worked_example": "Operating income (EBIT) is $100M, depreciation is $30M, amortization is $10M. EBITDA = 100 + 30 + 10 = $140M.",
+      "formula_latex": "EBITDA = EBIT + D\\&A",
+      "difficulty": 1,
+      "categories": ["accounting"]
+    },
+    {
+  "slug": "discounted-cash-flow",
+  "name": "Discounted Cash Flow (DCF)",
+  "short_definition": "A valuation method that estimates what a business is worth today by adding up its expected future cash flows, each reduced (discounted) to reflect that money received later is worth less than money received now.",
+  "desk_usage": "\"What's the DCF telling us?\" or \"Our DCF gets to $48 a share.\" Used to find a value based on the company's own cash generation, as opposed to comparing it with other companies.",
+  "media_usage": "\"Analysts' discounted cash flow models put fair value well above the current price.\"",
+  "worked_example": "A business is expected to produce cash flows of 100, 110, and 121 over the next three years, and the discount rate is 10%. Present values: 100 / 1.10 = 90.91, 110 / 1.10^2 = 90.91, 121 / 1.10^3 = 90.91. The DCF value is 90.91 + 90.91 + 90.91 = 272.73.",
+  "formula_latex": "\\text{DCF} = \\sum_{t=1}^{n} \\frac{CF_t}{(1+r)^t} = \\frac{CF_1}{(1+r)^1} + \\frac{CF_2}{(1+r)^2} + \\cdots + \\frac{CF_n}{(1+r)^n}",
+  "formula_parts": [
+    { "symbol": "\\text{DCF}", "meaning": "The value today of all the future cash flows combined." },
+    { "symbol": "\\sum_{t=1}^{n}", "meaning": "Add up the expression that follows, once for each year t, starting at year 1 and ending at year n." },
+    { "symbol": "CF_t", "meaning": "The cash flow expected in year t. In company valuation this is usually unlevered free cash flow." },
+    { "symbol": "r", "meaning": "The discount rate: the annual return investors require for the risk of this cash flow. For a whole company this is typically the weighted average cost of capital (WACC)." },
+    { "symbol": "(1+r)^t", "meaning": "The discount factor for year t. Dividing by it converts a cash flow received in year t into its value today." },
+    { "symbol": "t", "meaning": "The year in which the cash flow arrives: 1 for next year, 2 for the year after, and so on." },
+    { "symbol": "n", "meaning": "The last year of the forecast period." }
+  ],
+  "deep_dive": "The formula above values only the forecast years. A business normally keeps operating after year n, so a full DCF adds a terminal value, which estimates the worth of all cash flows beyond year n. It is also discounted back to today, using (1+r)^n.\n\nThe two most common ways to calculate terminal value are the perpetuity growth method, which assumes cash flows grow at a steady rate forever, and the exit multiple method, which assumes the business is sold at a multiple of earnings such as EV/EBITDA.\n\nTerminal value often makes up more than half of the total DCF value, which is why small changes in the discount rate or the growth rate move the answer a lot. Practitioners show this with a sensitivity table that recalculates the value across a range of discount rates and growth rates.",
+  "difficulty": 2,
+  "categories": ["valuation"]
+},
+    {
+      "slug": "ev-ebitda",
+      "name": "EV/EBITDA Multiple",
+      "short_definition": "Enterprise value divided by EBITDA. It shows how many dollars investors pay for each dollar of operating earnings.",
+      "desk_usage": "\"Comps are trading at 9 to 11x.\" The most common multiple used to compare companies and price acquisitions.",
+      "media_usage": "\"The buyer paid about 10 times EBITDA for the business.\"",
+      "worked_example": "EV is $12B and EBITDA is $1.5B. EV/EBITDA = 12 / 1.5 = 8.0x.",
+      "formula_latex": "\\frac{EV}{EBITDA}",
+      "difficulty": 2,
+      "categories": ["valuation"]
+    },
+    {
+      "slug": "basis-point",
+      "name": "Basis Point (bp, bps)",
+      "short_definition": "One hundredth of one percentage point. Used to describe small changes in rates, yields, and spreads.",
+      "desk_usage": "\"Spreads widened 25 bps.\" People say \"bips\" out loud.",
+      "media_usage": "\"The Fed cut rates by 25 basis points.\"",
+      "worked_example": "A yield moving from 4.00% to 4.25% rose by 0.25 percentage points, which is 25 basis points.",
+      "formula_latex": "1\\text{ bp} = 0.01\\% = 0.0001",
+      "difficulty": 1,
+      "categories": ["central-banks", "market-moves"]
+    },
+    {
+      "slug": "bid-ask-spread",
+      "name": "Bid-Ask Spread",
+      "short_definition": "The difference between the highest price a buyer will pay (the bid) and the lowest price a seller will accept (the ask).",
+      "desk_usage": "\"The spread is tight on that name.\" A narrow spread means the security is liquid and cheap to trade.",
+      "media_usage": "\"Spreads widened sharply as volatility rose.\"",
+      "worked_example": "Bid is $49.98 and ask is $50.02. The spread is $0.04, which is 0.04 / 50.00 = 0.08%, or 8 basis points.",
+      "formula_latex": "\\text{Spread} = \\text{Ask} - \\text{Bid}",
+      "difficulty": 1,
+      "categories": ["market-moves"]
+    },
+    {
+      "slug": "recurring-revenue",
+      "name": "Recurring Revenue",
+      "short_definition": "Revenue that is expected to repeat because the customer has committed to paying monthly or yearly until cancellation or contract expiry.",
+      "desk_usage": "\"How much of next year's revenue is recurring?\" Sales and finance teams use this to distinguish committed subscription revenue from unpredictable repeat purchases.",
+      "media_usage": "\"A growing base of recurring revenue gives the company better visibility into future sales.\"",
+      "worked_example": "A customer paying Relay $1,000 per month has committed to a subscription. That customer contributes recurring revenue, while a training session bought only when needed is re-occurring rather than recurring.",
+      "formula_latex": "\\text{Recurring Revenue} = \\text{Committed Customers} \\times \\text{Recurring Revenue per Customer}",
+      "difficulty": 1,
+      "categories": ["revenue-growth"]
+    },
+    {
+      "slug": "annual-recurring-revenue",
+      "name": "Annual Recurring Revenue (ARR)",
+      "short_definition": "The yearly value of the subscriptions active at a given moment. ARR describes an annualized pace, not revenue actually recognized during a period.",
+      "desk_usage": "\"ARR is up, but how much was expansion versus new logos?\"",
+      "media_usage": "\"The company ended the quarter at $6 million in ARR.\"",
+      "worked_example": "500 customers pay $1,000 per month. ARR = 500 × $1,000 × 12 = $6,000,000. Setup fees, consulting and hardware are excluded.",
+      "formula_latex": "\\text{ARR} = \\text{Active Customers} \\times \\text{Monthly Revenue per Customer} \\times 12",
+      "difficulty": 1,
+      "categories": ["revenue-growth"]
+    },
+    {
+      "slug": "churn-rate",
+      "name": "Churn Rate",
+      "short_definition": "The share of customers or recurring revenue lost during a period, including revenue lost through cancellations and contraction.",
+      "desk_usage": "\"Customer churn is 10%, but revenue churn could be higher if the exits are larger accounts.\"",
+      "media_usage": "\"Monthly churn accelerated after the company raised prices.\"",
+      "worked_example": "Relay starts with 500 customers and loses 50: customer churn = 50 ÷ 500 = 10%. If those customers paid $12,000 per year and each, revenue churn is $600,000 ÷ $6,000,000 = 10%. Contraction removes another $120,000.",
+      "formula_latex": "\\text{Churn Rate} = \\frac{\\text{Customers or ARR Lost}}{\\text{Starting Customers or ARR}}",
+      "difficulty": 2,
+      "categories": ["retention", "revenue-growth"]
+    },
+    {
+      "slug": "revenue-retention",
+      "name": "Revenue Retention",
+      "short_definition": "A measure of how much recurring revenue remains from existing customers, with gross retention excluding expansion and net retention including it.",
+      "desk_usage": "\"The NRR looks good, but check the GRR: a high NRR can hide a lot of cancellations.\"",
+      "media_usage": "\"The software company reported 96% net revenue retention and 88% gross revenue retention.\"",
+      "worked_example": "From $6,000,000 of starting ARR, Relay loses $600,000 to cancellations and $120,000 to contraction, then gains $480,000 of expansion. GRR = ($6,000,000 − $600,000 − $120,000) ÷ $6,000,000 = 88%. NRR = ($6,000,000 − $600,000 − $120,000 + $480,000) ÷ $6,000,000 = 96%.",
+      "formula_latex": "\\text{GRR}=\\frac{\\text{Starting ARR}-\\text{Cancellations}-\\text{Contraction}}{\\text{Starting ARR}}, \\quad \\text{NRR}=\\frac{\\text{Starting ARR}-\\text{Cancellations}-\\text{Contraction}+\\text{Expansion}}{\\text{Starting ARR}}",
+      "difficulty": 2,
+      "categories": ["retention", "revenue-growth"]
+    },
+    {
+      "slug": "gross-margin-per-customer",
+      "name": "Gross Margin and Gross Profit per Customer",
+      "short_definition": "Gross profit is revenue minus direct delivery costs; gross margin expresses that profit as a percentage of revenue.",
+      "desk_usage": "\"The customer is growing the top line, but what's left after hosting and support?\"",
+      "media_usage": "\"The company expanded gross margin as automation reduced the cost of serving customers.\"",
+      "worked_example": "A customer pays $12,000 per year and costs $2,400 to serve. Gross profit is $9,600 and gross margin is $9,600 ÷ $12,000 = 80%.",
+      "formula_latex": "\\text{Gross Profit} = \\text{Revenue} - \\text{Direct Delivery Cost}, \\quad \\text{Gross Margin}=\\frac{\\text{Gross Profit}}{\\text{Revenue}}",
+      "difficulty": 1,
+      "categories": ["profitability"]
+    },
+    {
+      "slug": "customer-acquisition-cost",
+      "name": "Customer Acquisition Cost (CAC)",
+      "short_definition": "The average sales and marketing spending required to win one new customer.",
+      "desk_usage": "\"Include commissions and sales salaries, or CAC will look artificially low.\"",
+      "media_usage": "\"Customer acquisition costs rose as digital advertising became more competitive.\"",
+      "worked_example": "Relay spends $1,800,000 on sales and marketing and wins 150 customers. CAC = $1,800,000 ÷ 150 = $12,000. For a customer adding $12,000 of ARR, CAC:ARR is 1:1.",
+      "formula_latex": "\\text{CAC}=\\frac{\\text{Sales and Marketing Spending}}{\\text{New Customers}}",
+      "difficulty": 1,
+      "categories": ["customer-acquisition", "profitability"]
+    },
+    {
+      "slug": "cac-payback-period",
+      "name": "CAC Payback Period",
+      "short_definition": "The number of months of gross profit needed to recover the cost of acquiring a customer.",
+      "desk_usage": "\"A 15-month payback means the company has less cash than a 6-month payback while the customer ramps.\"",
+      "media_usage": "\"The subscription provider shortened its payback period through higher prices and better sales efficiency.\"",
+      "worked_example": "CAC is $12,000 and monthly gross profit is $800. The payback period is $12,000 ÷ $800 = 15 months.",
+      "formula_latex": "\\text{CAC Payback}=\\frac{\\text{CAC}}{\\text{Monthly Gross Profit}}",
+      "difficulty": 2,
+      "categories": ["customer-acquisition", "cash-flow-funding", "profitability"]
+    },
+    {
+      "slug": "customer-lifetime-ltgp",
+      "name": "Customer Lifetime and Lifetime Gross Profit",
+      "short_definition": "Average customer lifetime is the inverse of churn; Lifetime Gross Profit (LTGP) is the gross profit expected over that lifetime.",
+      "desk_usage": "\"Assume 10% annual churn and LTGP is $96,000 before discounting.\"",
+      "media_usage": "\"The lifetime value calculation shows how much gross profit a retained customer may produce.\"",
+      "worked_example": "With 10% annual churn, average lifetime is 1 ÷ 0.10 = 10 years. At $9,600 of gross profit per year, undiscounted LTGP is $96,000. Using a 12% discount rate, payments at year-end, and no expansion, present value is about $43,600.",
+      "formula_latex": "\\text{Average Lifetime}=\\frac{1}{\\text{Churn}}, \\quad \\text{LTGP}=\\text{Annual Gross Profit}\\times\\text{Average Lifetime}",
+      "difficulty": 2,
+      "categories": ["retention", "profitability"]
+    },
+    {
+      "slug": "ltv-cac",
+      "name": "LTV:CAC",
+      "short_definition": "The ratio of Lifetime Gross Profit to Customer Acquisition Cost. Here LTV means lifetime gross profit, not lifetime revenue.",
+      "desk_usage": "\"The discounted ratio is 3.6:1, close to the common 3:1 target.\"",
+      "media_usage": "\"The company has a strong 8:1 lifetime-value-to-CAC ratio on an undiscounted basis.\"",
+      "worked_example": "Undiscounted LTGP is $96,000 and CAC is $12,000, so LTV:CAC = 8:1. Discounted LTGP is about $43,600, giving 3.6:1.",
+      "formula_latex": "\\text{LTV:CAC}=\\frac{\\text{Lifetime Gross Profit}}{\\text{CAC}}",
+      "difficulty": 2,
+      "categories": ["customer-acquisition", "profitability"]
+    },
+    {
+      "slug": "arr-growth",
+      "name": "ARR Growth",
+      "short_definition": "The change in annual recurring revenue across a period, driven by starting ARR, cancellations, contraction, expansion and new customers.",
+      "desk_usage": "\"Build the ARR bridge from cancellations and contraction through expansion and new logos.\"",
+      "media_usage": "\"ARR grew 26% after strong expansion and new-customer additions outweighed churn.\"",
+      "worked_example": "Relay starts at $6,000,000, loses $600,000 to cancellations and $120,000 to contraction, gains $480,000 through expansion, and adds $1,800,000 of new ARR. Ending ARR is $7,560,000, or 26% growth.",
+      "formula_latex": "\\text{Ending ARR}=\\text{Starting ARR}-\\text{Churn}-\\text{Contraction}+\\text{Expansion}+\\text{New ARR}",
+      "difficulty": 2,
+      "categories": ["revenue-growth"]
+    },
+    {
+      "slug": "income-statement-subscription",
+      "name": "Subscription Company Income Statement",
+      "short_definition": "A subscription company's income statement recognizes delivered revenue over time and deducts gross, sales, marketing, research and administrative costs.",
+      "desk_usage": "\"ARR is rising, but acquisition spending is hitting operating income now.\"",
+      "media_usage": "\"The company grew ARR quickly while reporting a positive operating margin for the year.\"",
+      "worked_example": "With revenue of $6,780,000 and an 80% gross margin, gross profit is $5,424,000. After $1,800,000 of sales and marketing, $1,500,000 of R&D and $1,200,000 of G&A, operating income is $924,000, a 13.6% margin.",
+      "formula_latex": "\\text{Operating Income}=\\text{Revenue}-\\text{Delivery Cost}-\\text{S\\&M}-\\text{R\\&D}-\\text{G\\&A}",
+      "difficulty": 2,
+      "categories": ["accounting", "revenue-growth", "profitability"]
+    },
+    {
+      "slug": "arr-multiple",
+      "name": "ARR Multiple",
+      "short_definition": "Enterprise value divided by annual recurring revenue. It is used to value subscription companies whose current profits are small relative to future earnings potential.",
+      "desk_usage": "\"At 6x ARR, give credit for growth and retention only if the margin and churn support it.\"",
+      "media_usage": "\"Investors paid 6 times ARR for the fast-growing subscription company.\"",
+      "worked_example": "If enterprise value is 6 times ARR and Relay has $7,560,000 of ARR, EV is $45,360,000. At that EV, $924,000 of operating income implies about 49 times operating income.",
+      "formula_latex": "\\text{ARR Multiple}=\\frac{\\text{Enterprise Value}}{\\text{ARR}}, \\quad \\text{EV}=\\text{ARR Multiple}\\times\\text{ARR}",
+      "difficulty": 2,
+      "categories": ["valuation", "revenue-growth"]
+    },
+    {
+      "slug": "equity-value",
+      "name": "Equity Value",
+      "short_definition": "The portion of enterprise value that belongs to shareholders after adjusting for cash and debt.",
+      "desk_usage": "\"EV is $45.36 million; add cash and subtract debt to get equity value.\"",
+      "media_usage": "\"The transaction implies an equity value of $48.36 million before transaction costs.\"",
+      "worked_example": "Relay has $45,360,000 of enterprise value, $4,000,000 of cash and $1,000,000 of debt. Equity value = $45,360,000 + $4,000,000 − $1,000,000 = $48,360,000.",
+      "formula_latex": "\\text{Equity Value}=\\text{Enterprise Value}+\\text{Cash}-\\text{Debt}",
+      "difficulty": 1,
+      "categories": ["valuation"]
+    }
+  ]
+}
